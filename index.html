@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#5b2a86">
+    <meta name="description" content="Browserbasierte Thai-Lern-App mit Karteikarten, Quiz, Hörübungen, Tonübungen und adaptivem Wiederholen.">
+    <title>ThaiLern – Thai spielerisch lernen</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">ธ</span>
+          <div><h1>ThaiLern</h1><p>Thai spielerisch lernen</p></div>
+        </div>
+        <button class="icon-button" data-action="toggle-settings" aria-label="Einstellungen öffnen" title="Einstellungen">⚙️</button>
+      </header>
+
+      <section id="settings-panel" class="settings-panel" hidden aria-label="Einstellungen">
+        <div class="setting-row">
+          <label for="font-size">Schriftgröße</label>
+          <input id="font-size" type="range" min="14" max="26" step="1">
+          <output id="font-size-value" for="font-size"></output>
+        </div>
+        <label class="switch-row"><input id="adaptive-toggle" type="checkbox"><span><strong>Adaptives Wiederholen</strong><small>Karten kommen je nach Bewertung früher oder später wieder.</small></span></label>
+      </section>
+
+      <nav id="main-nav" class="main-nav" aria-label="Lernbereiche"></nav>
+      <main id="view" class="view" tabindex="-1"></main>
+      <footer class="app-footer"><span>Made for slow progress and big strides.</span><span>Deine Daten bleiben lokal im Browser.</span></footer>
+    </div>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <noscript>Bitte aktiviere JavaScript, um die Thai-Lern-App zu verwenden.</noscript>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
