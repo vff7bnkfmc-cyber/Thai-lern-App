@@ -15,24 +15,42 @@ Eine browserbasierte Thai-Lern-App mit Karteikarten, Quiz, Schreibübungen, Hör
 - **Lernziele** mit einstellbarem Tagesziel und Meilensteinen
 - **Regler für die Schriftgröße** sowie lokale Speicherung von Fortschritt und Einstellungen
 
-## Start
+## Schnellstart auf einem Computer
 
-Voraussetzung ist Node.js 18 oder neuer. Es sind keine npm-Abhängigkeiten zu installieren.
+Voraussetzungen:
+
+- Node.js 18 oder neuer
+- Ein moderner Browser mit JavaScript, Canvas und Pointer Events
+- Keine npm-Abhängigkeiten; ein `npm install` ist nicht erforderlich
+
+Repository klonen und App starten:
 
 ```bash
+git clone https://github.com/vff7bnkfmc-cyber/Thai-lern-App.git
+cd Thai-lern-App
 npm start
 ```
 
-Öffne anschließend [http://127.0.0.1:8080](http://127.0.0.1:8080) im Browser. Der Server lauscht nur auf dem lokalen Loopback.
+Öffne anschließend [http://127.0.0.1:8080](http://127.0.0.1:8080) im Browser auf **demselben Computer**.
 
-Du kannst die statischen Dateien auch mit einem anderen lokalen Webserver ausliefern.
+Der mitgelieferte Server lauscht ausschließlich auf `127.0.0.1` und ist für die lokale Nutzung gedacht.
+
+### Hinweis für iPhone und andere Geräte
+
+`127.0.0.1` bezeichnet immer das Gerät, auf dem der Browser geöffnet wird. Die Adresse funktioniert daher nicht vom iPhone aus auf den Server des PCs.
+
+Für die Nutzung auf einem anderen Gerät wird ein separates Hosting-Setup benötigt. Der lokale Server in diesem Repository ist nicht für eine öffentliche Bereitstellung gedacht.
 
 ## Tests und Syntaxprüfung
 
 ```bash
-npm test
 npm run check
+npm test
 ```
+
+`npm run check` prüft die JavaScript-Syntax. `npm test` führt aktuell fünf Tests für Lernlogik und Datenintegrität aus.
+
+GitHub Actions führt beide Prüfungen automatisch bei Pull Requests und auf `main` aus. Der Workflow liegt in [`.github/workflows/ci.yml`](.github/workflows/ci.yml).
 
 ## Bedienung
 
@@ -41,6 +59,7 @@ npm run check
 3. Decke bei Karteikarten die Antwort auf und bewerte sie per Wischgeste oder Button.
 4. Passe Schriftgröße und adaptives Wiederholen über das Zahnrad-Symbol an.
 5. Verfolge Fortschritt und Tagesziele in den jeweiligen Bereichen.
+6. Setze Statistik und Lernfortschritt bei Bedarf über den Button in der Statistik zurück.
 
 ## Daten und Audio
 
@@ -56,4 +75,6 @@ Für Hör- und Tonübungen verwendet die App die Sprachsynthese des Browsers. F�
 - `data.js` – Vokabeln, Themen und Tonbeispiele
 - `logic.js` – adaptive Wiederholung und Statistiklogik
 - `server.mjs` – kleiner lokaler Static-Server
-- `tests/` – Tests für die Lernlogik
+- `tests/logic.test.mjs` – Tests für Scheduler und Statistik
+- `tests/data.test.mjs` – Tests für Vokabeln, Themen und Tonbeispiele
+- `.github/workflows/ci.yml` – automatische Syntax- und Testprüfung
